@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Ui as Ui
 import qs.Commons
+import qs.Commons as Commons
 
 Ui.Panel {
   id: root
@@ -128,7 +129,7 @@ Ui.Panel {
           color: Qt.rgba(root.ink.r, root.ink.g, root.ink.b, 0.13)
           Rectangle {
             width: parent.width * Math.max(0, Math.min(100, root.s.radio ? root.s.signal || 0 : 0)) / 100
-            height: parent.height; radius: parent.radius; color: Color.accent
+            height: parent.height; radius: parent.radius; color: Commons.Color.accent
           }
         }
         Ui.Dropdown {
@@ -204,7 +205,7 @@ Ui.Panel {
           visible: text !== ""
           text: modem.message || root.s.error || ""
           textFormat: Text.PlainText; wrapMode: Text.WrapAnywhere
-          color: modem.actionFailed ? Color.urgent : root.ink
+          color: modem.actionFailed ? Commons.Color.urgent : root.ink
           font.family: root.family; font.pixelSize: root.smallSize
         }
         Ui.Button {
