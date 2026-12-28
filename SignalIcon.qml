@@ -1,13 +1,14 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
   property int quality: 0
   property bool powered: true
   property bool connected: false
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   implicitWidth: Style.space(24)
   implicitHeight: Style.space(24)
   Row {
@@ -22,7 +23,7 @@ Item {
         height: root.height * (0.25 + signalBar.index * 0.22)
         anchors.bottom: parent.bottom
         radius: Math.max(1, width * 0.15)
-        color: root.connected ? Color.accent : root.foreground
+        color: root.connected ? Commons.Color.accent : root.foreground
         opacity: root.powered && signalBar.index < Math.max(1, Math.ceil(root.quality / 25)) ? 1 : 0.2
       }
     }
