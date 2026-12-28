@@ -24,7 +24,7 @@ Item {
   readonly property string helper: decodeURIComponent(Qt.resolvedUrl("launcher.py").toString().replace(/^file:\/\//, ""))
   readonly property var profile: {
     var profiles = root.modemState.profiles || []
-    for (var i = 0; i < profiles.length; i++)
+    for (let i = 0; i < profiles.length; i++)
       if (profiles[i].uuid === selectedProfile) return profiles[i]
     return profiles.length ? profiles[0] : ({uuid: "", name: "No saved profile", autoconnect: false})
   }
@@ -48,20 +48,20 @@ Item {
   }
   function ingest(raw) {
     try {
-      var next = JSON.parse(raw)
+      let next = JSON.parse(raw)
       if (!next.ok) {
         modemState = {present: false, radio: false, connected: false, status: next.status || "Status unavailable", profiles: [], error: next.error}
         previous = null; rxRate = 0; txRate = 0
         return
       }
-      var elapsed = previous ? next.timestamp - previous.timestamp : 0
+      let elapsed = previous ? next.timestamp - previous.timestamp : 0
       if (previous && next.connected && previous.connected && next.interface === previous.interface && elapsed > 0) {
         rxRate = Math.max(0, next.rx - previous.rx) / elapsed
         txRate = Math.max(0, next.tx - previous.tx) / elapsed
       } else { rxRate = 0; txRate = 0 }
       previous = next
       modemState = next
-      var exists = (next.profiles || []).some(function(p) { return p.uuid === selectedProfile })
+      let exists = (next.profiles || []).some(function(p) { return p.uuid === selectedProfile })
       if (!exists) selectedProfile = next.profile || ""
     } catch (e) {
       modemState = {present: false, radio: false, connected: false, status: "Status unavailable", profiles: [], error: "Could not read modem status"}
@@ -86,7 +86,7 @@ Item {
       if (statusOut.text.trim()) root.ingest(statusOut.text)
       else root.ingest(JSON.stringify({ok: false, error: statusErr.text || "Backend did not respond"}))
       if (root.pendingAction !== "") {
-        var nextAction = root.pendingAction
+        let nextAction = root.pendingAction
         root.pendingAction = ""
         Qt.callLater(function() { root.act(nextAction) })
       }
@@ -103,7 +103,7 @@ Item {
     // qmllint disable signal-handler-parameters
     onExited: function() {
       try {
-        var result = JSON.parse(actionOut.text)
+        let result = JSON.parse(actionOut.text)
         root.actionFailed = !result.ok
         root.message = result.message || result.error || "Action failed"
       } catch (e) { root.actionFailed = true; root.message = actionErr.text || "Action failed" }
